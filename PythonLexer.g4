@@ -72,7 +72,7 @@ EQUAL            : '=';
 DOT              : '.';
 PERCENT          : '%';
 EQEQUAL          : '==';
-INEQUAL          : '<>'; // Support for "from __future__ import barry_as_FLUFL" is not implemented.
+// INEQUAL          : '<>'; // Lexer support for "from __future__ import barry_as_FLUFL" is not implemented.
 NOTEQUAL         : '!=';
 LESSEQUAL        : '<=';
 GREATEREQUAL     : '>=';
