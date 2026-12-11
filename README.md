@@ -13,8 +13,9 @@
 
 ### Recent changes:
 
-- tokenizing BOM Unicode character at the start of the file so it is skipped in the token stream
-- moved encoding detection from PythonLexerBase to a separate component (grun4py)
+- added Dart port
+- removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
+
 
 #### [Previous changes](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8/blob/main/changes.md)
 

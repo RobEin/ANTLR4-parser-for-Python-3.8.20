@@ -1,3 +1,8 @@
+# Dec. 11, 2026
+
+- added Dart port
+- removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
+
 # Dec. 24, 2025
 
 - tokenizing BOM Unicode character at the start of the file so it is skipped in the token stream
