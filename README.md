@@ -1,19 +1,17 @@
-# ANTLR4 parser for Python 3.8.20 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## ANTLR4 parser for Python 3.8.20 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-##
 
 ### About files:
 
-- PythonParser.g4 is the ANTLR4 parser grammar that based on the last "traditional" [Python grammar](https://docs.python.org/3.8/reference/grammar.html) which not yet written in [PEG](https://peps.python.org/pep-0617/)
+- PythonParser.g4 is the ANTLR4 parser grammar that is based on the last "traditional" [Python grammar](https://docs.python.org/3.8/reference/grammar.html) before the transition to [PEG](https://peps.python.org/pep-0617/).
 - PythonLexerBase:
 
-  - handles the Python indentations
-  - creates encoding token
-  - and manage many other things
+  - handles Python indentation
+  - creates an ENCODING token
 
 ### Recent changes:
 
-- added Dart port
+- added Dart, Go ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
 
 
@@ -21,7 +19,7 @@
 
 ### Tokenization Compatibility:
 
-The lexer was tested against the complete source code of the Python 3.8 Standard Lib directory. After some conversion, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer (tokenize.py).
+The lexer was tested against the complete source code of the Python 3.8 standard library directory. After the necessary conversions, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer (tokenize.py).
 The two lists matched 100%. Naturally, this does not rule out the possibility that the lexer may still contain bugs.
 
 ### Limitations:
