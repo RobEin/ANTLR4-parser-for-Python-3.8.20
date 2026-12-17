@@ -1,6 +1,6 @@
 # Dec. 11, 2026
 
-- added Dart, Go ports
+- added Dart, Go and Swift ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
 
 # Dec. 24, 2025
