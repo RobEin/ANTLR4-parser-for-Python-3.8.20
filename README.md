@@ -11,7 +11,7 @@
 
 ### Recent changes:
 
-- added Dart, Go and Swift ports
+- added Dart, Go, Swift and C++ ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
 
 
