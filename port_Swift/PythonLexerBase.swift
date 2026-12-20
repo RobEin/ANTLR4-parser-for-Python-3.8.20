@@ -208,7 +208,7 @@ open class PythonLexerBase: Lexer {
         // - insert ENCODING token (if any)
         // - hide leading NEWLINE(s)
         // - insert leading INDENT if first statement is indented
-        
+
         // The initial indentation length is never popped.
         self.indentationLengthStack.append(0)
 
@@ -507,7 +507,7 @@ open class PythonLexerBase: Lexer {
         if (self.lexerModeStack.isEmpty) {
             throw IllegalStateException(description: "Cannot peek lexer mode: stack is empty. (detected at line " + String(self.curToken.getLine()) + ")")
         }
-        
+
         // COLONEQUAL token will be replaced with a COLON token in processCurrentToken()
         let prevLexerMode = lexerModeStack.last!
         switch (prevLexerMode) { // check the previous lexer mode (the current is DEFAULT_MODE)
@@ -569,7 +569,7 @@ open class PythonLexerBase: Lexer {
             throw IllegalStateException(description: "Cannot pop brace depth: stack is empty. (detected at line " + String(self.curToken.getLine()) + ")")
         }
         self.parenOrBracketOpenedStack.removeLast()
-        
+
         if (self.braceExpressionStack.isEmpty) {
             throw IllegalStateException(description: "Cannot pop brace expression: stack is empty. (detected at line " + String(self.curToken.getLine()) + ")")
         }

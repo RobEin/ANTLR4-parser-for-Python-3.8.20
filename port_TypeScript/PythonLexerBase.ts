@@ -22,7 +22,7 @@ THE SOFTWARE.
 /*
  *
  * Project      : A helper class for an ANTLR4 Python lexer grammar that assists in tokenizing indentation,
- *                interpolated strings, and encoding declaration. 
+ *                interpolated strings, and encoding declaration.
  *
  * Developed by : Robert Einhorn, robert.einhorn.hu@gmail.com
  *
@@ -35,7 +35,7 @@ import PythonParser from "./PythonParser.js";
 export default abstract class PythonLexerBase extends Lexer {
 	// default encoding for Python 3 source files without an encoding declaration (PEP 3120)
     public static readonly DEFAULT_ENCODING: string = "utf-8";
-	
+
     private static readonly TAB_LENGTH = 8;
     private static readonly ERR_TXT = " ERROR: ";
     private static readonly LEXER_MODES_FOR_ISTRING_START: Map<string, number> = new Map<string, number>();
@@ -176,11 +176,11 @@ export default abstract class PythonLexerBase extends Lexer {
         // - skip BOM token
         // - insert ENCODING token (if any)
         // - hide leading NEWLINE(s)
-        // - insert leading INDENT if first statement is indented    
-        
+        // - insert leading INDENT if first statement is indented
+
         // The initial indentation length is never popped.
-        this.indentationLengthStack.push(0); 
-        
+        this.indentationLengthStack.push(0);
+
         if (this.curToken.type === PythonLexer.BOM) {
             this.setCurrentAndLookAheadTokens();
         }
@@ -585,7 +585,7 @@ export default abstract class PythonLexerBase extends Lexer {
     private popByBRACE(): void {
         if (this.parenOrBracketOpenedStack.length <= 0) { throw new Error(`Cannot pop brace depth: stack is empty. (detected at line ${this.curToken.line})`); }
         this.parenOrBracketOpenedStack.pop();
-        
+
         let parentBraceExpression: string = this.braceExpressionStack.pop() ?? "";
         if (parentBraceExpression === "") { throw new Error(`Cannot pop brace expression. (detected at line ${this.curToken.line})`); }
 
@@ -818,6 +818,6 @@ export default abstract class PythonLexerBase extends Lexer {
         this.reportLexerError(errMsg);
 
         this.createAndAddPendingToken(this.laToken, PythonLexer.ERRORTOKEN, PythonLexerBase.ERR_TXT + errMsg);
-        // the ERRORTOKEN also triggers a parser error 
+        // the ERRORTOKEN also triggers a parser error
     }
 }

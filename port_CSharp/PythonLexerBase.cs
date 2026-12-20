@@ -27,12 +27,16 @@ THE SOFTWARE.
  */
 
 using Antlr4.Runtime;
+using System;
 using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.IO;
+
+#nullable enable annotations
 
 #if NET
 [assembly: System.CLSCompliant(true)]
 #else // C# script
-#nullable enable annotations
 #nullable disable warnings
 #endif
 
@@ -650,7 +654,7 @@ public abstract class PythonLexerBase : Lexer
     {
         if (this.parenOrBracketOpenedStack.Count == 0) { throw new InvalidOperationException($"Cannot pop brace depth: stack is empty. (detected at line {curToken.Line})"); }
         this.parenOrBracketOpenedStack.Pop();
-        
+
         if (this.braceExpressionStack.Count == 0) { throw new InvalidOperationException($"Cannot pop brace expression: stack is empty. (detected at line {curToken.Line})"); }
         var parentBraceExpression = this.braceExpressionStack.Pop();
 
@@ -773,7 +777,7 @@ public abstract class PythonLexerBase : Lexer
     private void PopLexerMode()
     {
         if (this.lexerModeStack.Count == 0) { throw new InvalidOperationException($"Cannot pop lexer mode: stack is empty. (detected at line {curToken.Line})"); }
-        
+
         this.PopMode();
         this.currentLexerMode = this.lexerModeStack.Pop();
     }

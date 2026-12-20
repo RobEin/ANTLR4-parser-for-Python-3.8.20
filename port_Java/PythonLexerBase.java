@@ -221,7 +221,7 @@ public abstract class PythonLexerBase extends Lexer {
         // - insert ENCODING token (if any)
         // - hide leading NEWLINE(s)
         // - insert leading INDENT if first statement is indented
-        
+
         // The initial indentation length is never popped.
         this.indentationLengthStack.push(0);
 
@@ -511,7 +511,7 @@ public abstract class PythonLexerBase extends Lexer {
         }
 
         if (this.lexerModeStack.isEmpty()) { throw new IllegalStateException("Cannot peek lexer mode: stack is empty. (detected at line " + this.curToken.getLine() + ")"); }
-        
+
         // COLONEQUAL token will be replaced with a COLON token in processCurrentToken()
         final int prevLexerMode = lexerModeStack.peek();
         switch (prevLexerMode) { // check the previous lexer mode (the current is DEFAULT_MODE)
@@ -585,7 +585,7 @@ public abstract class PythonLexerBase extends Lexer {
     private void popByBRACE() {
         if (this.parenOrBracketOpenedStack.isEmpty()) { throw new IllegalStateException("Cannot pop brace depth: stack is empty. (detected at line " + this.curToken.getLine() + ")"); }
         this.parenOrBracketOpenedStack.pop();
-        
+
         if (this.braceExpressionStack.isEmpty()) { throw new IllegalStateException("Cannot pop brace expression: stack is empty. (detected at line " + this.curToken.getLine() + ")"); }
         String parentBraceExpression = this.braceExpressionStack.pop();
 

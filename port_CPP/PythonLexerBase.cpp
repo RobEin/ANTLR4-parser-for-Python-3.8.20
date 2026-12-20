@@ -182,7 +182,7 @@ void PythonLexerBase::handleStartOfInput() {
     // - insert ENCODING token (if any)
     // - hide leading NEWLINE(s)
     // - insert leading INDENT if first statement is indented
-    
+
     // The initial indentation length is never popped.
     indentationLengthStack.push_back(0);
 
@@ -477,7 +477,7 @@ void PythonLexerBase::setLexerModeByCOLONorCOLONEQUALtoken() {
     }
 
     if (lexerModeStack.empty()) { throw std::runtime_error("Cannot peek lexer mode: stack is empty. (detected at line " + std::to_string(curToken->getLine()) + ")"); }
-    
+
     // COLONEQUAL token will be replaced with a COLON token in processCurrentToken()
     size_t prevLexerMode = lexerModeStack.back();
     switch (prevLexerMode) { // check the previous lexer mode (the current is DEFAULT_MODE)
@@ -551,7 +551,7 @@ void PythonLexerBase::setLexerModeByCOLONorCOLONEQUALtoken() {
 void PythonLexerBase::popByBRACE() {
     if (parenOrBracketOpenedStack.empty()) { throw std::runtime_error("Cannot pop brace depth: stack is empty. (detected at line " + std::to_string(curToken->getLine()) + ")"); }
     parenOrBracketOpenedStack.pop_back();
-    
+
     if (braceExpressionStack.empty()) { throw std::runtime_error("Cannot pop brace expression: stack is empty. (detected at line " + std::to_string(curToken->getLine()) + ")"); }
     std::string parentBraceExpression = std::move(braceExpressionStack.back());
     braceExpressionStack.pop_back();
